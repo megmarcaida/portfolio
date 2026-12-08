@@ -1,0 +1,16 @@
+node_modules/
+vendor/
+frontend/dist/
+.env
+.env.*
+!.env.example
+backend/bootstrap/cache/*.php
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+.sites-runtime/
+.tmp/
+/miguel-portfolio-react-laravel.zip
+*.docx
+.phpunit.result.cache
