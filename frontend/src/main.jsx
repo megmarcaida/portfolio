@@ -50,7 +50,7 @@ function ProjectCarousel({ projects }) {
         aria-label={`${project.name}, ${index + 1} of ${projects.length}`}
       >
         <div
-          className={banner ? 'banner banner-with-art' : 'banner'}
+          className={banner ? 'banner banner-with-logo' : 'banner'}
           style={{ '--banner-color': banner?.color }}
         >
           <div className="banner-copy">
@@ -59,18 +59,13 @@ function ProjectCarousel({ projects }) {
             <p>{project.summary}</p>
           </div>
           {banner && (
-            <div className="banner-media">
+            <div className={banner.logoOnDark ? 'banner-media banner-media-dark' : 'banner-media'}>
               <img
-                className="banner-art"
-                src={`${import.meta.env.BASE_URL}projects/${project.slug}.png`}
+                className="banner-logo"
+                src={`${import.meta.env.BASE_URL}project-logos/${project.slug}.png`}
                 alt=""
-                width="392"
-                height="194"
                 decoding="async"
               />
-              <span className={banner.logoOnDark ? 'banner-logo banner-logo-dark' : 'banner-logo'}>
-                <img src={`${import.meta.env.BASE_URL}project-logos/${project.slug}.png`} alt="" />
-              </span>
             </div>
           )}
         </div>
