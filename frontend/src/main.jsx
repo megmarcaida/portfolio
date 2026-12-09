@@ -5,7 +5,7 @@ import { loadPortfolio } from './portfolio.js';
 import './styles.css';
 
 const navigation = [
-  ['work', 'Work'],
+  ['work', 'Projects'],
   ['experience', 'Experience'],
   ['contact', 'Contact'],
 ];
@@ -197,7 +197,7 @@ function App() {
         </section>
 
         <section id="work" className="container section with-divider" aria-labelledby="work-title">
-          <h2 id="work-title">Selected work</h2>
+          <h2 id="work-title">Featured projects</h2>
           <ProjectCarousel projects={projects} />
         </section>
 
