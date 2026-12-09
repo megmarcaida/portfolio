@@ -143,7 +143,6 @@ function SkillChart({ ratings }) {
 
 function App() {
   const [data, setData] = useState(bundled);
-  const [copyStatus, setCopyStatus] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -160,15 +159,6 @@ function App() {
   }, []);
 
   const { profile, projects, experience, education, recognition } = data;
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopyStatus('Email copied.');
-    } catch {
-      setCopyStatus('Copy is unavailable. Use the email link instead.');
-    }
-  }
 
   return (
     <>
@@ -197,7 +187,7 @@ function App() {
         </section>
 
         <section id="work" className="container section with-divider" aria-labelledby="work-title">
-          <h2 id="work-title">Featured projects</h2>
+          <h2 id="work-title" className="projects-heading">Featured projects</h2>
           <ProjectCarousel projects={projects} />
         </section>
 
@@ -227,10 +217,8 @@ function App() {
             <ul className="links" aria-label="Contact options">
               <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
               <li><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink></li>
-              <li><button className="text-button" type="button" onClick={copyEmail}>Copy email</button></li>
               {profile.resumeUrl && <li><ExternalLink href={profile.resumeUrl}>Download résumé</ExternalLink></li>}
             </ul>
-            <p role="status" className="copy-status">{copyStatus}</p>
           </div>
         </section>
       </main>

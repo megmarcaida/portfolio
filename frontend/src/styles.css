@@ -130,6 +130,22 @@ button {
   padding-bottom: 16px;
 }
 
+.projects-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: 4px;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.projects-heading::after {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
 .carousel, .slide {
   display: grid;
   gap: 12px;
@@ -369,24 +385,12 @@ button {
 
 .contact h2 { margin-bottom: 10px; }
 
-.contact .links a, .text-button {
+.contact .links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   overflow-wrap: anywhere;
 }
-
-.text-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font-weight: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.copy-status { font-size: .875rem; }
 
 .skip-link {
   position: fixed;
@@ -469,5 +473,9 @@ button {
   .skill-chart { padding: 16px; }
   .education { padding-bottom: 34px; }
   .contact { padding-block: 29px; }
+}
+
+@media (max-width: 360px) {
+  .projects-heading::after { content: none; }
 }
 
