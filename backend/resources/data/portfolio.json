@@ -34,12 +34,13 @@
     {"name":"Engineering collaboration","skills":["Code review","Mentoring","Team management","Debugging","Application maintenance"]}
   ],
   "skillRatings": [
-    {"name":"PHP & Laravel","score":null},
-    {"name":"APIs & payment integrations","score":null},
-    {"name":"MySQL & SQL","score":null},
-    {"name":"JavaScript & React","score":null},
-    {"name":"WordPress & e-commerce","score":null},
-    {"name":"Automation","score":null}
+    {"name":"PHP & Laravel","score":10},
+    {"name":"APIs","score":10},
+    {"name":"MySQL","score":10},
+    {"name":"JavaScript & React","score":8},
+    {"name":"WordPress","score":9},
+    {"name":"Automation","score":8},
+    {"name":"Python","score":7}
   ],
   "additional": [
     {"name":"Workspace","description":"Internal project management tool."},

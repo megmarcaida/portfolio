@@ -13,7 +13,7 @@ const navigation = [
 const projectBanners = {
   emerion: { color: '#172e4a', category: 'Emergency identity' },
   'kernel-campus': { color: '#243b34', category: 'Education platform' },
-  evcs: { color: '#382f53', category: 'EV charging' },
+  evcs: { color: '#382f53', category: 'EV charging', logoOnDark: true },
   'flying-high': { color: '#173e51', category: 'Logistics & tracking' },
   profunded: { color: '#4a3244', category: 'Crowdfunding' },
   jknf: { color: '#26364b', category: 'Maritime management', title: 'JKNF Maritime' },
@@ -59,14 +59,19 @@ function ProjectCarousel({ projects }) {
             <p>{project.summary}</p>
           </div>
           {banner && (
-            <img
-              className="banner-art"
-              src={`${import.meta.env.BASE_URL}projects/${project.slug}.png`}
-              alt=""
-              width="392"
-              height="194"
-              decoding="async"
-            />
+            <div className="banner-media">
+              <img
+                className="banner-art"
+                src={`${import.meta.env.BASE_URL}projects/${project.slug}.png`}
+                alt=""
+                width="392"
+                height="194"
+                decoding="async"
+              />
+              <span className={banner.logoOnDark ? 'banner-logo banner-logo-dark' : 'banner-logo'}>
+                <img src={`${import.meta.env.BASE_URL}project-logos/${project.slug}.png`} alt="" />
+              </span>
+            </div>
           )}
         </div>
 
