@@ -175,7 +175,15 @@ function App() {
       <a className="skip-link" href="#main">Skip to content</a>
 
       <header className="container header">
-        <a href="#top" className="brand" aria-label={`${profile.name}, home`}>EM</a>
+        <a href="#top" className="brand" aria-label={`${profile.name}, home`}>
+          <img
+            className="brand-logo"
+            src={`${import.meta.env.BASE_URL}em-logo.png`}
+            width="38"
+            height="38"
+            alt=""
+          />
+        </a>
         <nav aria-label="Main navigation">
           {navigation.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
