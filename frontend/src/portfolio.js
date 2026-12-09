@@ -45,10 +45,11 @@ export function isPortfolio(value) {
       'slug',
       'name',
       'summary',
-      'contribution',
     ])
       && /^[a-z0-9-]+$/.test(project.slug)
-      && isStringList(project.stack)
+      && isOptionalText(project.contribution)
+      && Array.isArray(project.stack)
+      && project.stack.every(hasText)
       && Array.isArray(project.links)
       && project.links.every(isLink));
 

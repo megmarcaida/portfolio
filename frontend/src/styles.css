@@ -138,6 +138,33 @@ button {
   color: #fff;
 }
 
+.banner-with-art {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 41%);
+  align-items: center;
+  gap: 26px;
+  padding-right: 24px;
+}
+
+.banner-copy {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.banner .banner-category {
+  display: none;
+}
+
+.banner-art {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 392px;
+  height: 194px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 .banner h3 {
   font-size: clamp(2rem, 4vw, 3.25rem);
   max-width: 720px;
@@ -368,7 +395,53 @@ button {
   .hero-intro { font-size: 1rem; }
   .section { margin-bottom: 33px; }
   .banner { min-height: 200px; padding-inline: 24px; }
-  .project-info { min-height: 127px; }
+  .carousel {
+    gap: 0;
+    border: 1px solid #4f5b62;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #e0e8fa;
+  }
+
+  .slide { gap: 0; }
+
+  .banner {
+    border-radius: 11px 11px 0 0;
+    background: #070614;
+  }
+
+  .banner-with-art {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 14px;
+    min-height: 293px;
+    padding-block: 18px;
+  }
+
+  .banner-copy { gap: 10px; }
+  .banner h3 { font-size: 1.75rem; letter-spacing: -.02em; }
+  .banner p { font-size: .875rem; }
+
+  .banner .banner-category {
+    display: block;
+    color: #43b9ae;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .banner-art { justify-self: stretch; max-width: none; height: 124px; }
+  .project-info { min-height: 190px; padding: 20px 20px 16px; gap: 12px; font-size: .875rem; }
+  .project-stack, .slide-count { color: #b0c1d1; }
+  .project-info .links { gap: 5px 14px; font-weight: 500; }
+  .project-info a { color: #52b0ff; }
+  .carousel-controls { padding: 16px 20px 20px; }
+  .controls button { border-color: #4f5b62; background: #0f172a; color: #fff; }
+  .controls button:hover { background: #25344c; }
+  .controls button:last-child { border-color: transparent; background: #0085ff; color: #070614; }
+  .controls button:last-child:hover { background: #52b0ff; }
+  .carousel :focus-visible { outline-color: #a5d6ff; }
+
   .skill-chart { padding: 16px; }
   .education { padding-bottom: 34px; }
   .contact { padding-block: 29px; }

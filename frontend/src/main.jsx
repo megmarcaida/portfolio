@@ -10,13 +10,13 @@ const navigation = [
   ['contact', 'Contact'],
 ];
 
-const bannerColors = {
-  emerion: '#172e4a',
-  'kernel-campus': '#243b34',
-  trams: '#382f53',
-  'flying-high': '#173e51',
-  profunded: '#4a3244',
-  jknf: '#26364b',
+const projectBanners = {
+  emerion: { color: '#172e4a', category: 'Emergency identity' },
+  'kernel-campus': { color: '#243b34', category: 'Education platform' },
+  evcs: { color: '#382f53', category: 'EV charging' },
+  'flying-high': { color: '#173e51', category: 'Logistics & tracking' },
+  profunded: { color: '#4a3244', category: 'Crowdfunding' },
+  jknf: { color: '#26364b', category: 'Maritime management', title: 'JKNF Maritime' },
 };
 
 const scoreSteps = Array.from({ length: 10 }, (_, index) => index + 1);
@@ -35,6 +35,7 @@ function ProjectCarousel({ projects }) {
   const [selected, setSelected] = useState(0);
   const index = selected % projects.length;
   const project = projects[index];
+  const banner = Object.hasOwn(projectBanners, project.slug) ? projectBanners[project.slug] : null;
 
   function move(step) {
     setSelected((current) => (current % projects.length + step + projects.length) % projects.length);
@@ -48,14 +49,30 @@ function ProjectCarousel({ projects }) {
         aria-roledescription="slide"
         aria-label={`${project.name}, ${index + 1} of ${projects.length}`}
       >
-        <div className="banner" style={{ '--banner-color': bannerColors[project.slug] }}>
-          <h3>{project.name}</h3>
-          <p>{project.summary}</p>
+        <div
+          className={banner ? 'banner banner-with-art' : 'banner'}
+          style={{ '--banner-color': banner?.color }}
+        >
+          <div className="banner-copy">
+            {banner && <p className="banner-category">{banner.category}</p>}
+            <h3>{banner?.title ?? project.name}</h3>
+            <p>{project.summary}</p>
+          </div>
+          {banner && (
+            <img
+              className="banner-art"
+              src={`${import.meta.env.BASE_URL}projects/${project.slug}.png`}
+              alt=""
+              width="392"
+              height="194"
+              decoding="async"
+            />
+          )}
         </div>
 
         <div className="project-info">
-          <p>{project.contribution}</p>
-          <p className="project-stack">{project.stack.join(' · ')}</p>
+          {project.contribution && <p>{project.contribution}</p>}
+          {project.stack.length > 0 && <p className="project-stack">{project.stack.join(' · ')}</p>}
           {project.links.length > 0 && (
             <ul className="links" aria-label="Project links">
               {project.links.map((link) => (
